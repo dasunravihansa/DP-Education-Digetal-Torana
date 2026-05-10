@@ -1,0 +1,425 @@
+/* Modern Custom Music Player Styles */
+#player-container {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+#modern-player {
+    position: relative;
+    width: 320px;
+    background: var(--floating-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--floating-border);
+    border-radius: 20px;
+    padding: 15px 25px 15px 55px; /* Extra padding on left for CD */
+    box-sizing: border-box;
+    box-shadow: var(--floating-shadow);
+    color: var(--page-text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 2; /* Sit above the CD */
+}
+
+#modern-player:hover {
+    background: var(--floating-bg-hover);
+    border-color: var(--floating-border);
+    box-shadow: var(--floating-shadow);
+}
+
+.player-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.song-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #ffd700; /* Golden color suitable for a Torana */
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.time-display {
+    font-size: 12px;
+    color: #bbb;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    transition: transform 0.2s, background-color 0.2s;
+    outline: none;
+}
+
+.control-btn:hover {
+    transform: scale(1.15);
+}
+
+#play-pause-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 215, 0, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+#play-pause-btn:hover {
+    background: rgba(255, 215, 0, 0.3);
+}
+
+#play-pause-btn svg {
+    fill: #ffd700;
+}
+
+#mute-btn {
+    width: 30px;
+    height: 30px;
+}
+
+#mute-btn svg {
+    fill: #ccc;
+    transition: fill 0.2s;
+}
+
+#mute-btn:hover svg {
+    fill: #fff;
+}
+
+#progress-bar {
+    flex-grow: 1;
+    -webkit-appearance: none;
+    background: rgba(255, 255, 255, 0.2);
+    height: 6px;
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+
+#progress-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffd700;
+    box-shadow: -100vw 0 0 100vw rgba(255, 215, 0, 0.7);
+    cursor: pointer;
+}
+
+#progress-bar::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffd700;
+    cursor: pointer;
+    border: none;
+}
+
+#progress-bar::-moz-range-progress {
+    background: rgba(255, 215, 0, 0.7);
+    height: 6px;
+}
+
+#progress-bar::-moz-range-track {
+    background: rgba(255, 255, 255, 0.2);
+    height: 6px;
+}
+
+/* Music Toggle Button */
+#music-toggle-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--floating-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--floating-border);
+    border-radius: 50%;
+    box-shadow: var(--floating-shadow);
+    z-index: 1001;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    outline: none;
+}
+
+#music-toggle-btn:hover {
+    transform: scale(1.15);
+    background: var(--floating-bg-hover);
+    border-color: var(--floating-border);
+    box-shadow: var(--floating-shadow);
+}
+
+#music-toggle-btn svg {
+    fill: var(--toggle-icon);
+}
+
+/* Hidden Player State */
+#player-container.player-hidden {
+    transform: translate(-50%, 150px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Rotating Wheel Animation */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#cd-wrapper {
+    position: absolute;
+    left: -35px; /* Protruding halfway outside */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.6);
+    z-index: 1; /* Sit behind the modern-player */
+}
+
+#music-cd {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(20, 20, 20, 0.8);
+    background-color: black;
+    animation: spin 4s linear infinite;
+    animation-play-state: paused; /* By default paused */
+}
+
+#music-cd.spinning {
+    animation-play-state: running;
+}
+
+/* Torana LED Ring Styles */
+.led-wrapper {
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+}
+
+/* Premium Gold Rim over the image */
+.led-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border: 4px solid rgba(255, 215, 0, 0.8);
+    border-radius: 50%;
+    z-index: 3;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9), 0 0 10px rgba(255, 215, 0, 0.3);
+    pointer-events: none;
+}
+
+/* Inner Spinning LED Dots */
+.led-ring {
+    position: absolute;
+    top: -6px; left: -6px; right: -6px; bottom: -6px;
+    border: 6px dotted rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    z-index: 1;
+    animation: spinRing 6s linear infinite;
+    box-sizing: border-box;
+    background: transparent; 
+}
+
+/* Outer Spinning LED Dashes */
+.led-ring-outer {
+    position: absolute;
+    top: -16px; left: -16px; right: -16px; bottom: -16px;
+    border: 4px dashed rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    z-index: 0;
+    animation: spinRingReverse 10s linear infinite;
+    box-sizing: border-box;
+    background: transparent;
+}
+
+@keyframes spinRing {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes spinRingReverse {
+    to { transform: rotate(-360deg); }
+}
+
+/* --- Buddha Asanaya (ආසනය / Pedestal) --- */
+#buddha-asana {
+    position: absolute;
+    top: 1040px; /* Overlaps Raswalla, but behind Buddha */
+    left: 1240px; 
+    transform: translateX(-50%);
+    width: 300px; 
+    height: 200px; 
+    background: linear-gradient(to bottom, #ffd700, #aa7700, #5c3300);
+    border: 6px solid #8b0000;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.8), inset 0 5px 20px rgba(255,255,255,0.3);
+    z-index: 10; /* Behind Buddha (15) and Torana Board (20) */
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#buddha-asana .step-1 {
+    position: absolute;
+    top: 20px;
+    width: 320px;
+    height: 25px;
+    background: linear-gradient(to right, #b8860b, #ffd700, #b8860b);
+    border: 4px solid #8b0000;
+    border-radius: 8px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+}
+#buddha-asana .step-2 {
+    position: absolute;
+    bottom: 20px;
+    width: 360px;
+    height: 40px;
+    background: linear-gradient(to right, #8b6508, #daa520, #8b6508);
+    border: 4px solid #8b0000;
+    border-radius: 8px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+}
+
+/* --- Torana Pillars (කණු) --- */
+#torana-pillars {
+    position: absolute;
+    top: 1250px; /* Starts slightly behind the board */
+    left: 0;
+    width: 2500px;
+    height: 1000px; /* Extends indefinitely downwards */
+    z-index: 5; /* Behind the board which is z-index 20 */
+}
+
+.pillar {
+    position: absolute;
+    width: 60px; /* Thick wooden logs */
+    height: 1000px;
+    /* 3D cylindrical wooden look using gradients */
+    background: linear-gradient(to right, #1a0a03 0%, #5c2c16 30%, #8b4513 50%, #5c2c16 70%, #1a0a03 100%);
+    box-shadow: 10px 0 30px rgba(0,0,0,1);
+}
+
+/* --- Torana Name Board (තොරණ විස්තරය) --- */
+#torana-board {
+    position: absolute;
+    top: 1160px; /* Move the board slightly lower for more space under the circles */
+    left: 1240px; /* Center of the Torana frames (X) */
+    transform: translateX(-50%);
+    width: 1800px; /* Dik karala - Wide base covering the Torana width */
+    height: 200px; /* Slightly taller */
+    background: linear-gradient(to bottom, #FFDF00, #DAA520);
+    border: 8px solid #8B0000;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.9), inset 0 0 20px rgba(139,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Flags to the edges, text in center */
+    padding: 0 100px;
+    box-sizing: border-box;
+    z-index: 20;
+}
+
+.board-flag {
+    width: 120px;
+    height: 140px;
+    display: flex;
+    border: 3px solid #000;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    margin: 0;
+}
+.board-flag .stripe {
+    flex: 1;
+    height: 100%;
+}
+.board-flag .blue { background: #0000FF; }
+.board-flag .yellow { background: #FFFF00; }
+.board-flag .red { background: #FF0000; }
+.board-flag .white { background: #FFFFFF; }
+.board-flag .orange { background: #FFA500; }
+
+.board-text {
+    flex: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.board-title {
+    font-size: 70px;
+    font-weight: bold;
+    color: #8B0000;
+    text-shadow: 2px 2px 0px #FFF, 4px 4px 5px rgba(0,0,0,0.4);
+    margin: 0;
+    line-height: 1.2;
+    font-family: sans-serif;
+}
+
+.board-subtitle {
+    font-size: 35px;
+    color: #000;
+    font-weight: bold;
+    margin-top: 10px;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+    font-family: sans-serif;
+}
+
+.board-lights {
+    position: absolute;
+    top: -16px; left: -16px; right: -16px; bottom: -16px;
+    border: 8px dotted rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+    pointer-events: none;
+    animation: boardBlink 1s infinite alternate;
+}
+
+@keyframes boardBlink {
+    from { border-color: #FF0000; box-shadow: 0 0 15px #FF0000; }
+    to { border-color: #00FF00; box-shadow: 0 0 15px #00FF00; }
+}
+
+/* Hardware Acceleration for smoother GSAP animations */
+#torana-wrapper,
+#torana-container,
+.pillar,
+#buddha-asana,
+.buddha-aura,
+.led-wrapper,
+.circle-number,
+#torana-board,
+img[src*='Loard-Budda.png'] {
+    will-change: transform, opacity;
+}

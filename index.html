@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.D.Dasun Ravihansa</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        :root {
+            color-scheme: dark;
+            --page-bg: #0D0B0B;
+            --page-text: #f6e7a8;
+            --floating-bg: rgba(20, 20, 20, 0.82);
+            --floating-bg-hover: rgba(34, 34, 34, 0.92);
+            --floating-border: rgba(255, 215, 0, 0.35);
+            --floating-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 14px rgba(255, 215, 0, 0.18);
+            --toggle-icon: #ffd44d;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at top, rgba(109, 78, 10, 0.2), transparent 32%),
+                linear-gradient(180deg, #141010 0%, var(--page-bg) 24%, #080707 100%);
+            color: var(--page-text);
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Prevent scrollbars from appearing */
+            width: 100vw;
+            height: 100vh;
+            transition: background 0.35s ease, color 0.35s ease;
+        }
+
+        body.light-mode {
+            color-scheme: light;
+            --page-bg: #f6e7be;
+            --page-text: #4a2500;
+            --floating-bg: rgba(255, 248, 223, 0.88);
+            --floating-bg-hover: rgba(255, 241, 198, 0.96);
+            --floating-border: rgba(166, 95, 0, 0.42);
+            --floating-shadow: 0 10px 24px rgba(94, 55, 0, 0.2), 0 0 14px rgba(255, 189, 66, 0.16);
+            --toggle-icon: #8d4700;
+            background:
+                radial-gradient(circle at top, rgba(255, 214, 120, 0.42), transparent 34%),
+                linear-gradient(180deg, #fff7df 0%, #f3dfb2 36%, #e8c889 100%);
+        }
+
+        #torana-wrapper {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+        }
+
+        #torana-container {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 2500px;
+            height: 1400px;
+            margin-left: -1250px;
+            margin-top: -700px;
+            transform-origin: center center;
+            /* Container scales via JS */
+        }
+
+        .layer {
+            position: absolute;
+            width: 2000px;
+            height: 1000px;
+        }
+
+        .circle-number {
+            position: absolute;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #ffe88a, #d89a00);
+            border: 3px solid #6b1800;
+            color: #3b0700;
+            font: 700 20px/1 "Segoe UI", sans-serif;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+            z-index: 30;
+        }
+
+        .circle-number.two-digit {
+            font-size: 17px;
+            letter-spacing: -1px;
+            padding-left: 1px;
+        }
+
+        .buddha-aura {
+            position: absolute;
+            top: 585px;
+            left: 970px;
+            width: 520px;
+            height: 520px;
+            z-index: 5;
+            pointer-events: none;
+            border-radius: 50%;
+            filter: saturate(115%);
+        }
+
+        .buddha-aura::before,
+        .buddha-aura::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+        }
+
+        .buddha-aura::before {
+            background:
+                radial-gradient(circle at center, rgba(255, 248, 214, 0.95) 0 12%, rgba(255, 214, 102, 0.75) 18%, rgba(255, 153, 0, 0.35) 36%, rgba(255, 102, 0, 0.12) 54%, transparent 72%);
+            animation: auraPulse 4.8s ease-in-out infinite;
+        }
+
+        .buddha-aura::after {
+            inset: 26px;
+            background:
+                radial-gradient(circle at center, rgba(255, 255, 255, 0.38) 0 10%, rgba(255, 235, 160, 0.25) 28%, transparent 62%);
+            box-shadow: 0 0 40px rgba(255, 196, 64, 0.25);
+            animation: innerGlow 3.6s ease-in-out infinite alternate;
+        }
+
+        .aura-ring,
+        .aura-rays {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+        }
+
+        .aura-ring {
+            border: 2px solid rgba(255, 221, 128, 0.22);
+            box-shadow: 0 0 22px rgba(255, 196, 64, 0.22), inset 0 0 16px rgba(255, 244, 204, 0.08);
+        }
+
+        .aura-ring-one {
+            inset: 38px;
+            animation: ringFloat 8s linear infinite;
+        }
+
+        .aura-ring-two {
+            inset: 74px;
+            border-color: rgba(255, 242, 189, 0.18);
+            animation: ringFloatReverse 10s linear infinite;
+        }
+
+        .aura-rays {
+            background:
+                repeating-conic-gradient(from 0deg,
+                    rgba(255, 230, 148, 0.34) 0deg 6deg,
+                    rgba(255, 162, 0, 0.1) 6deg 12deg,
+                    transparent 12deg 18deg);
+            -webkit-mask: radial-gradient(circle, transparent 0 24%, rgba(0, 0, 0, 0.95) 48%, transparent 76%);
+            mask: radial-gradient(circle, transparent 0 24%, rgba(0, 0, 0, 0.95) 48%, transparent 76%);
+            filter: blur(2px);
+            opacity: 0.9;
+            animation: raySpin 18s linear infinite;
+        }
+
+        .aura-rays-delayed {
+            inset: 22px;
+            opacity: 0.45;
+            filter: blur(5px);
+            animation-duration: 24s;
+            animation-direction: reverse;
+        }
+
+        @keyframes auraPulse {
+            0%, 100% {
+                transform: scale(0.97);
+                opacity: 0.88;
+            }
+
+            50% {
+                transform: scale(1.03);
+                opacity: 1;
+            }
+        }
+
+        @keyframes innerGlow {
+            from {
+                transform: scale(0.98);
+                opacity: 0.75;
+            }
+
+            to {
+                transform: scale(1.02);
+                opacity: 1;
+            }
+        }
+
+        @keyframes ringFloat {
+            from {
+                transform: rotate(0deg) scale(0.98);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.015);
+            }
+
+            to {
+                transform: rotate(360deg) scale(0.98);
+            }
+        }
+
+        @keyframes ringFloatReverse {
+            from {
+                transform: rotate(360deg) scale(1.02);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(0.99);
+            }
+
+            to {
+                transform: rotate(0deg) scale(1.02);
+            }
+        }
+
+        @keyframes raySpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Position audio controls fixed at the bottom */
+        #audio-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+
+        #theme-toggle-btn {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            width: 54px;
+            height: 54px;
+            border: 1px solid var(--floating-border);
+            border-radius: 50%;
+            background: var(--floating-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: var(--floating-shadow);
+            color: var(--toggle-icon);
+            z-index: 1002;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+        }
+
+        #theme-toggle-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            background: var(--floating-bg-hover);
+        }
+
+        #theme-toggle-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        #theme-toggle-btn .icon-sun {
+            display: none;
+        }
+
+        body.light-mode #theme-toggle-btn .icon-sun {
+            display: block;
+        }
+
+        body.light-mode #theme-toggle-btn .icon-moon {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" title="Toggle dark and light mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 14.2A8.5 8.5 0 0 1 9.8 3a9 9 0 1 0 11.2 11.2Z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 17.5A5.5 5.5 0 1 1 12 6.5a5.5 5.5 0 0 1 0 11Zm0-15.5h1.2v3H12V2Zm0 17h1.2v3H12v-3ZM2 12h3v1.2H2V12Zm17 0h3v1.2h-3V12ZM4.93 5.78l.85-.85 2.12 2.12-.85.85-2.12-2.12Zm11.3 11.3.85-.85 2.12 2.12-.85.85-2.12-2.12Zm2.97-11.3 2.12-2.12.85.85-2.12 2.12-.85-.85Zm-14.27 14.27 2.12-2.12.85.85-2.12 2.12-.85-.85Z"/>
+        </svg>
+    </button>
+
+    <div id="torana-wrapper">
+        <div id="torana-container">
+            <!--Budhu Res-->
+            <div class="layer" style="top: -120px; left: 0px;">
+                <div class="buddha-aura" aria-hidden="true">
+                    <div class="aura-rays"></div>
+                    <div class="aura-rays aura-rays-delayed"></div>
+                    <div class="aura-ring aura-ring-one"></div>
+                    <div class="aura-ring aura-ring-two"></div>
+                </div>
+                
+                <!-- Buddha Asanaya (Pedestal) -->
+                <div id="buddha-asana">
+                    <div class="step-1"></div>
+                    <div class="step-2"></div>
+                </div>
+
+                <img style="position: absolute; top: 700px; left: 990px; width: 500px; z-index: 15;"
+                    src="torana-frame/Loard-Budda.png" />
+            </div>
+
+            <!--Left-->
+            <div class="layer" style="top: 22px; left: -8px;">
+                <img style="position: absolute; top: 800px; left: 270px; width: 320px"
+                    src="torana-frame/torana-1.png" />
+                <span class="circle-number" style="top: 770px; left: 530px;">1</span>
+                <img style="position: absolute; top: 685px; left: 155px; width: 600px"
+                    src="" />
+            </div>
+            <div class="layer" style="top: 170px; left: -10px;">
+                <img style="position: absolute; top: 400px; left: 600px; width: 320px"
+                    src="torana-frame/torana-2.png" />
+                <span class="circle-number" style="top: 370px; left: 860px;">2</span>
+                <img style="position: absolute; top: 287px; left: 482px; width: 600px"
+                    src="" />
+            </div>
+            <div class="layer" style="top: 60px; left: 0px;">
+                <img style="position: absolute; top: 400px; left: 250px; width: 320px"
+                    src="torana-frame/torana-3.png" />
+                <span class="circle-number" style="top: 370px; left: 510px;">3</span>
+                <img style="position: absolute; top: 285px; left: 135px; width: 600px"
+                    src="" />
+            </div>
+            <div class="layer" style="top: 30px; left: -540px;">
+                <img style="position: absolute; top: 170px; left: 1080px; width: 320px"
+                    src="torana-frame/torana-4.png" />
+                <span class="circle-number" style="top: 140px; left: 1340px;">4</span>
+                <img style="position: absolute; top: 55px; left: 960px; width: 600px"
+                    src="" />
+            </div>
+
+            <!--Right-->
+            <div class="layer" style="top: 18px; left: 1618px;">
+                <img style="position: absolute; top: 800px; left: 270px; width: 320px"
+                    src="torana-frame/torana-9.png" />
+                <span class="circle-number" style="top: 770px; left: 530px;">8</span>
+                <img style="position: absolute; top: 685px; left: 155px; width: 600px"
+                    src="" />
+            </div>
+            <div class="layer" style="top: 170px; left: 959px;">
+                <img style="position: absolute; top: 400px; left: 600px; width: 320px"
+                    src="torana-frame/torana-10.png" />
+                <span class="circle-number two-digit" style="top: 370px; left: 860px;">10</span>
+                <img style="position: absolute; top: 287px; left: 482px; width: 600px"
+                    src="" />
+            </div>
+            <div class="layer" style="top: 20px; left: 580px;">
+                <img style="position: absolute; top: 170px; left: 1080px; width: 320px"
+                    src="torana-frame/torana-7.png" />
+                <span class="circle-number" style="top: 140px; left: 1340px;">7</span>
+                <img style="position: absolute; top: 55px; left: 960px; width: 600px"
+                    src="" />
+            </div>
+            <div class="layer" style="top: 60px; left: 1660px;">
+                <img style="position: absolute; top: 400px; left: 250px; width: 320px"
+                    src="torana-frame/torana-8.png" />
+                <span class="circle-number" style="top: 370px; left: 510px;">9</span>
+                <img style="position: absolute; top: 285px; left: 135px; width: 600px"
+                    src="" />
+            </div>
+
+            <!--Middle-->
+            <div class="layer" style="top: -280px; left: 650px;">
+                <img style="position: absolute; top: 400px; left: 250px; width: 320px"
+                    src="torana-frame/torana-5.png" />
+                <span class="circle-number" style="top: 370px; left: 510px;">5</span>
+                <img style="position: absolute; top: 285px; left: 135px; width: 600px"
+                    src="" />
+            </div>
+            <div class="layer" style="top: -280px; left: 1040px;">
+                <img style="position: absolute; top: 400px; left: 250px; width: 320px"
+                    src="torana-frame/torana-6.png" />
+                <span class="circle-number" style="top: 370px; left: 510px;">6</span>
+                <img style="position: absolute; top: 285px; left: 135px; width: 600px"
+                    src="" />
+            </div>
+
+            <!-- Torana Pillars (කණු) -->
+            <div id="torana-pillars">
+                <div class="pillar" style="left: 420px;"></div>
+                <div class="pillar" style="left: 920px;"></div>
+                <div class="pillar" style="left: 1560px;"></div>
+                <div class="pillar" style="left: 2060px;"></div>
+            </div>
+
+            <!-- Name Board / Torana Wistara -->
+            <div id="torana-board">
+                <div class="board-lights"></div>
+                <!-- Buddhist Flag -->
+                <div class="board-flag">
+                    <div class="stripe blue"></div><div class="stripe yellow"></div><div class="stripe red"></div><div class="stripe white"></div><div class="stripe orange"></div>
+                </div>
+                
+                <div class="board-text">
+                    <h1 class="board-title">වෙසක් තොරණ</h1>
+                    <div class="board-subtitle">නිර්මාණය: M.D.Dasun Ravihansa</div>
+                </div>
+                
+                <div class="board-flag" style="margin-right: 0; margin-left: 30px;">
+                    <div class="stripe blue"></div><div class="stripe yellow"></div><div class="stripe red"></div><div class="stripe white"></div><div class="stripe orange"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Toggle Button -->
+    <button id="music-toggle-btn" aria-label="Toggle Music Player">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+    </button>
+
+    <!-- Modern Music Player -->
+    <div id="player-container" class="player-hidden">
+        <!-- Vinyl CD popping out from the left -->
+        <div id="cd-wrapper">
+            <img id="music-cd" src="torana-frame/image.png" alt="Music CD" />
+        </div>
+        
+        <div id="modern-player">
+            <div class="player-info">
+            <span class="song-title">තොරණ ශබ්ද පූජාව</span>
+            <div class="time-display">
+                <span id="current-time">0:00</span> / <span id="duration">0:00</span>
+            </div>
+        </div>
+        
+        <div class="player-controls">
+            <button id="play-pause-btn" class="control-btn" aria-label="Play">
+                <!-- Play Icon -->
+                <svg id="play-icon" viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z"/></svg>
+                <!-- Pause Icon (Hidden by default) -->
+                <svg id="pause-icon" viewBox="0 0 24 24" width="22" height="22" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            
+            <input type="range" id="progress-bar" value="0" min="0" max="100" step="0.1">
+            
+            <button id="mute-btn" class="control-btn" aria-label="Mute">
+                <!-- Volume On Icon -->
+                <svg id="vol-icon" viewBox="0 0 24 24" width="18" height="18"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                <!-- Volume Off Icon (Hidden by default) -->
+                <svg id="mute-icon" viewBox="0 0 24 24" width="18" height="18" style="display:none;"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+            </button>
+        </div>
+        
+        <!-- Hidden Audio Element -->
+        <audio id="bg-audio" loop autoplay>
+            <source src="torana-frame/audio.mp3" type="audio/mp3" />
+        </audio>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="index.js"></script>
+</body>
+
+</html>
